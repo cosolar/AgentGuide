@@ -31,6 +31,8 @@
   </a>
 </p>
 
+<img src="./assets/agentlearn-blueprint.png" alt="AgentLearn 学习蓝图：从核心原理到工程实战，构建真正可运行的智能体" width="100%" />
+
 </div>
 
 ---
@@ -290,6 +292,7 @@ python examples/run_frameworks.py
 AgentLearn/
 ├── README.md                       # 项目说明（你在这里）
 ├── LICENSE                         # AGPL-3.0
+├── assets/                         # README 视觉素材
 ├── examples/                       # 可运行示例（核心零依赖 + 可选框架用例）
 │   ├── agentlearn_demo/            # 最小 Agent / 工具 / RAG / 状态图
 │   ├── frameworks/                # LangChain / LangGraph / AgentScope 真实用例
