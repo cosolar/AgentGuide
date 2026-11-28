@@ -38,7 +38,9 @@ from agentlearn_demo import (  # noqa: E402
 class ExampleScriptTests(unittest.TestCase):
     def test_all_examples_run_without_traceback(self) -> None:
         scripts = sorted(
-            path for path in ROOT.glob("*.py") if path.name != "run_all.py"
+            path
+            for path in ROOT.glob("*.py")
+            if not path.name.startswith("run_")
         )
         self.assertGreaterEqual(len(scripts), 10)
 

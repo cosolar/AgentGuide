@@ -15,7 +15,9 @@ from pathlib import Path
 def main() -> int:
     root = Path(__file__).resolve().parent
     scripts = sorted(
-        path for path in root.glob("*.py") if path.name != Path(__file__).name
+        path
+        for path in root.glob("*.py")
+        if path.name != Path(__file__).name and not path.name.startswith("run_")
     )
     failures: list[str] = []
 

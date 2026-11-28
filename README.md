@@ -82,7 +82,7 @@ AgentLearn 是一本系统性的开源 AI Agent 教程，按 **4 部分、11 章
 </td>
 <td align="center" width="33%" valign="middle">
 💻 <b>代码示例</b><br>
-264 个文档代码块 · 10 个可运行示例
+264 个文档代码块 · 13 个可运行示例
 </td>
 </tr>
 <tr>
@@ -259,14 +259,25 @@ LangChain / LangGraph / AgentScope 放回同一张六层表。
 
 ## 🚀 运行示例
 
-示例代码在 [`examples/`](./examples/README.md)，**只依赖 Python 标准库，不需要 API Key，也不访问网络**。默认用确定性模型把循环、工具、上下文、权限、评测与状态图完整跑通；换成真实模型时，只需要替换 `complete(messages, tools)` 这一层适配。
+示例代码在 [`examples/`](./examples/README.md)。其中 `01`—`10` 是核心示例，**只依赖 Python 标准库，不需要 API Key，也不访问网络**；默认用确定性模型把循环、工具、上下文、权限、评测与状态图完整跑通，换成真实模型时只需要替换 `complete(messages, tools)` 这一层适配。
 
 ```bash
+# 核心示例（零依赖）
 python examples/run_all.py
 python -m unittest discover -s examples/tests -v
 ```
 
-10 个示例从「最小循环」递进到「综合助手」，覆盖循环、工具、上下文、权限、检索、协作与评测，不绑定具体框架版本。每个文件都能单独运行，例如 `python examples/01_hello_agent.py`。
+`examples/frameworks/` 另有三份真实框架用例：LangChain 的 `create_agent`、LangGraph 的 `StateGraph` + 条件边 + 检查点、AgentScope 的异步 `Agent` + `Toolkit`。它们需要额外安装依赖：
+
+```bash
+python -m venv .venv-frameworks
+.venv-frameworks\Scripts\activate        # Windows
+# source .venv-frameworks/bin/activate   # macOS / Linux
+pip install -r examples/frameworks/requirements.txt
+python examples/run_frameworks.py
+```
+
+13 个示例从「最小循环」递进到「框架装配」与「综合助手」，每个文件都能单独运行，例如 `python examples/01_hello_agent.py`。框架用例在依赖缺失时会打印 `SKIP`，不会被误算为通过。
 
 ---
 
@@ -279,10 +290,12 @@ python -m unittest discover -s examples/tests -v
 AgentLearn/
 ├── README.md                       # 项目说明（你在这里）
 ├── LICENSE                         # AGPL-3.0
-├── examples/                       # 可运行示例（标准库，无 API Key）
+├── examples/                       # 可运行示例（核心零依赖 + 可选框架用例）
 │   ├── agentlearn_demo/            # 最小 Agent / 工具 / RAG / 状态图
+│   ├── frameworks/                # LangChain / LangGraph / AgentScope 真实用例
 │   ├── tests/                      # 示例回归测试
-│   └── 01—10_*.py                  # 10 个按章节递进的示例
+│   ├── run_frameworks.py           # 框架示例批量运行器
+│   └── 01—10_*.py                  # 10 个按章节递进的零依赖示例
 └── docs/                           # 教程正文
     ├── 教程大纲.md                  # 全书结构与阅读路径
     ├── 第一部分-Agent基础认知/
