@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/agentlearn-logo.png" alt="AgentLearn 智能学习机器人 Logo" width="150" />
+
 # 🤖 AgentLearn
 
 > **AI Agent 从零开始构建智能体 —— 全面、系统的开源学习教程**
