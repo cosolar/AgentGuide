@@ -18,21 +18,34 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: 校验文档（链接 / 代码块 / 结构）
-        run: python scripts/check_docs.py
-
-      - name: 运行 mini-harness 离线自检
-        working-directory: examples/09-mini-harness
-        run: python smoke_test.py
-
-      - name: 运行 RAG 知识库离线自检
-        working-directory: examples/05-rag-kb
-        run: python smoke_test.py
-
-      - name: 运行 API 服务离线自检
-        working-directory: examples/07-api-service
-        run: python smoke_test.py
-
-      - name: 校验示例与源码语法
+      - name: 校验 README 本地图片资源
         run: |
-          python -m compileall -q examples src
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".")
+          readme = (root / "README.md").read_text(encoding="utf-8")
+          sources = re.findall(r'<img[^>]+src="([^"]+)"', readme)
+          sources += re.findall(r'!\[[^\]]*\]\(([^)]+)\)', readme)
+
+          missing = []
+          for source in sources:
+              if source.startswith(("http://", "https://", "data:")):
+                  continue
+              if not (root / source).resolve().exists():
+                  missing.append(source)
+
+          if missing:
+              raise SystemExit("README 引用的本地资源不存在: " + ", ".join(missing))
+          print(f"README 本地图片检查通过，共 {len(sources)} 个引用")
+          PY
+
+      - name: 运行 10 个核心示例
+        run: python examples/run_all.py
+
+      - name: 运行示例回归测试
+        run: python -m unittest discover -s examples/tests -v
+
+      - name: 校验示例语法
+        run: python -m compileall -q examples
