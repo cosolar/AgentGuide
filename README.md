@@ -78,11 +78,11 @@ AgentLearn 是一本系统性的开源 AI Agent 教程，按 **4 部分、11 章
 </td>
 <td align="center" width="33%" valign="middle">
 📝 <b>文档规模</b><br>
-62 个 Markdown 文件 · 约 134 万字
+62 篇教程正文 · 约 134 万字
 </td>
 <td align="center" width="33%" valign="middle">
 💻 <b>代码示例</b><br>
-264 个 Python 代码块
+264 个文档代码块 · 10 个可运行示例
 </td>
 </tr>
 <tr>
@@ -257,6 +257,19 @@ LangChain / LangGraph / AgentScope 放回同一张六层表。
 
 ---
 
+## 🚀 运行示例
+
+示例代码在 [`examples/`](./examples/README.md)，**只依赖 Python 标准库，不需要 API Key，也不访问网络**。默认用确定性模型把循环、工具、上下文、权限、评测与状态图完整跑通；换成真实模型时，只需要替换 `complete(messages, tools)` 这一层适配。
+
+```bash
+python examples/run_all.py
+python -m unittest discover -s examples/tests -v
+```
+
+10 个示例从「最小循环」递进到「综合助手」，覆盖循环、工具、上下文、权限、检索、协作与评测，不绑定具体框架版本。每个文件都能单独运行，例如 `python examples/01_hello_agent.py`。
+
+---
+
 ## 📁 项目结构
 
 <details>
@@ -266,6 +279,10 @@ LangChain / LangGraph / AgentScope 放回同一张六层表。
 AgentLearn/
 ├── README.md                       # 项目说明（你在这里）
 ├── LICENSE                         # AGPL-3.0
+├── examples/                       # 可运行示例（标准库，无 API Key）
+│   ├── agentlearn_demo/            # 最小 Agent / 工具 / RAG / 状态图
+│   ├── tests/                      # 示例回归测试
+│   └── 01—10_*.py                  # 10 个按章节递进的示例
 └── docs/                           # 教程正文
     ├── 教程大纲.md                  # 全书结构与阅读路径
     ├── 第一部分-Agent基础认知/
